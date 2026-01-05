@@ -1,0 +1,109 @@
+# Security
+
+Aletheia's security policy and practices.
+
+---
+
+## Reporting Vulnerabilities
+
+### Private Reporting (Preferred)
+
+Use GitHub's **Private Vulnerability Reporting**:
+
+1. Go to [Security Advisories](https://github.com/martymcenroe/Aletheia/security)
+2. Click "Report a vulnerability"
+3. Fill out the form with details
+
+### What to Include
+
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
+- Suggested fix (if any)
+
+### Response Timeline
+
+| Stage | Timeline |
+|-------|----------|
+| Acknowledgment | Within 48 hours |
+| Initial Assessment | Within 1 week |
+| Resolution | Within 30 days (severity dependent) |
+
+---
+
+## Security Measures
+
+### Extension Security
+
+| Measure | Implementation |
+|---------|----------------|
+| Minimal Permissions | No `<all_urls>`, only `activeTab` |
+| Content Security Policy | Strict CSP in Manifest V3 |
+| Input Validation | All user input validated |
+| No Remote Code | No `eval()` or remote scripts |
+
+### Backend Security
+
+| Measure | Implementation |
+|---------|----------------|
+| HTTPS Only | All API communication encrypted |
+| WAF Protection | AWS WAF for request filtering |
+| Rate Limiting | CloudFront rate limits |
+| Input Sanitization | Server-side validation |
+
+### Development Security
+
+| Measure | Implementation |
+|---------|----------------|
+| Secret Scanning | Gitleaks pre-commit hook |
+| Dependency Scanning | Dependabot enabled |
+| Code Review | Required for all PRs |
+
+---
+
+## Privacy Commitments
+
+### Data Handling
+
+- **No PII storage**: User text processed in-memory only
+- **No tracking**: No analytics or browsing history collection
+- **No sharing**: Data never sold or shared with third parties
+- **Minimal retention**: Operational logs only, no user content
+
+### Third-Party Services
+
+| Service | Purpose | Data Sent |
+|---------|---------|-----------|
+| AWS Bedrock | AI analysis | Selected text only |
+| CloudFront | CDN/Security | Request metadata |
+
+AWS Bedrock commitment: User prompts are NOT used for model training.
+
+---
+
+## Scope
+
+### In Scope
+
+- The Aletheia browser extension (Chrome/Firefox)
+- The AWS Lambda backend
+- This repository's code and configuration
+
+### Out of Scope
+
+- Third-party dependencies (report upstream)
+- Social engineering attacks
+- Denial of service attacks
+- Physical security
+
+---
+
+## Acknowledgments
+
+We appreciate responsible disclosure and will acknowledge security researchers who report valid vulnerabilities (with permission).
+
+---
+
+## Contact
+
+For security concerns, use [Private Vulnerability Reporting](https://github.com/martymcenroe/Aletheia/security) or contact the repository owner via GitHub.
