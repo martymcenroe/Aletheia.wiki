@@ -6,17 +6,26 @@ Technical overview of Aletheia's system design.
 
 ## System Overview
 
-```
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  Browser        │     │  AWS CloudFront │     │  AWS Lambda     │
-│  Extension      │────▶│  + WAF          │────▶│  (Python 3.12)  │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-                                                        │
-                                                        ▼
-                                                ┌─────────────────┐
-                                                │  AWS Bedrock    │
-                                                │  (Claude Haiku) │
-                                                └─────────────────┘
+```mermaid
+flowchart LR
+    subgraph Client
+        A[Browser Extension]
+    end
+
+    subgraph AWS
+        B[CloudFront + WAF]
+        C[Lambda<br/>Python 3.12]
+        D[Bedrock<br/>Claude Haiku]
+        E[(DynamoDB)]
+    end
+
+    A -->|HTTPS| B
+    B --> C
+    C --> D
+    C -.-> E
+    D --> C
+    C --> B
+    B --> A
 ```
 
 ---

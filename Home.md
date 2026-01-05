@@ -2,7 +2,7 @@
 
 > **Aletheia** (Greek: ἀλήθεια) — "truth" or "disclosure" — the state of not being hidden.
 
-Aletheia is an AI-powered browser extension that helps users understand the historical context and etymology of words and phrases. It acts as a "Digital Etymologist," providing educational insights about language evolution, cultural context, and potential biases embedded in everyday terminology.
+Aletheia is an AI-powered browser extension that helps users understand the historical context and etymology of words and phrases. It acts as a "Digital Etymologist," providing educational insights about language evolution and cultural context embedded in everyday terminology.
 
 ---
 
