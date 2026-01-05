@@ -13,8 +13,9 @@
 - [API Reference](API-Reference)
 
 ### Policies
-- [Security](Security)
+- [Terms of Use](Terms-of-Use)
 - [Privacy](Privacy)
+- [Security](Security)
 - [Contributing](Contributing)
 
 ---

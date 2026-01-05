@@ -78,12 +78,12 @@ flowchart LR
 8. Response processed and returned
 9. Extension displays overlay
 
-### Privacy Guarantees
+### Data Retention
 
-- No PII logged
-- Text processed in-memory only
-- No permanent storage of user selections
-- CloudWatch logs contain only operational metrics
+- Selected text, context, and URL stored for analytics (≤30 days with user ID)
+- User ID removed after ≤30 days (data anonymized)
+- CloudWatch logs contain only operational metrics (no user content)
+- See [Privacy Policy](Privacy) for complete details
 
 ---
 

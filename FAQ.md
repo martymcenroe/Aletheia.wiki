@@ -25,11 +25,17 @@ Edge and other Chromium-based browsers may work but are not officially supported
 
 ### Does Aletheia track my browsing?
 
-No. Aletheia only processes text you explicitly select and analyze. It does not track pages you visit or store browsing history.
+Aletheia only processes pages where you explicitly select and analyze text. For each analysis, we store the selected text, surrounding paragraph, and page URL for internal analytics. Your user ID is removed within 30 days, anonymizing the data. See our [Privacy Policy](Privacy) for details.
 
 ### Where is my data sent?
 
-Selected text is sent to AWS (Amazon Web Services) for AI processing using Claude 3 Haiku. The text is processed in-memory and not permanently stored.
+Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock (Claude 3 Haiku) does not use your text for model training.
+
+### How long is my data stored?
+
+- **With user ID:** Up to 30 days
+- **Anonymized:** May be retained for aggregate analytics (user ID removed)
+- **On request:** Deleted entirely via GDPR erasure request
 
 ### Does Aletheia sell my data?
 

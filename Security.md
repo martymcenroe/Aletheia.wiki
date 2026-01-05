@@ -65,17 +65,28 @@ Use GitHub's **Private Vulnerability Reporting**:
 
 ### Data Handling
 
-- **No PII storage**: User text processed in-memory only
-- **No tracking**: No analytics or browsing history collection
-- **No sharing**: Data never sold or shared with third parties
-- **Minimal retention**: Operational logs only, no user content
+- **Limited retention**: User data stored ≤30 days, then user ID removed (anonymized)
+- **Anonymization**: After 30 days, data cannot be linked to you
+- **No selling**: Data never sold or shared with third parties
+- **GDPR compliant**: Erasure requests honored within 30 days
+
+### What We Store
+
+| Data | Retention | Anonymization |
+|------|-----------|---------------|
+| Selected text | ≤30 days | User ID removed |
+| Surrounding paragraph | ≤30 days | User ID removed |
+| Page URL | ≤30 days | User ID removed |
 
 ### Third-Party Services
 
 | Service | Purpose | Data Sent |
 |---------|---------|-----------|
-| AWS Bedrock | AI analysis | Selected text only |
+| AWS Bedrock | AI analysis | Selected text, context |
+| AWS DynamoDB | Analytics storage | All request data |
 | CloudFront | CDN/Security | Request metadata |
+
+See [Privacy Policy](Privacy) for complete details.
 
 AWS Bedrock commitment: User prompts are NOT used for model training.
 
