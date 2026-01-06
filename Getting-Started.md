@@ -38,7 +38,7 @@ For developers who want to test the latest version:
 
 4. Click **Load unpacked**
 
-5. Select the `extension-chrome-V3` folder
+5. Select the `extensions/chrome` folder
 
 6. The Aletheia icon should appear in your toolbar
 
@@ -55,7 +55,7 @@ For developers who want to test the latest version:
 
 4. Click **Load Temporary Add-on**
 
-5. Select `manifest.json` from the `extension-firefox-V2` folder
+5. Select `manifest.json` from the `extensions/firefox` folder
 
 ---
 
@@ -118,4 +118,4 @@ Aletheia requests minimal permissions:
 
 ---
 
-*Last updated: 2026-01-04 18:04 CT*
+*Last updated: 2026-01-06 10:28 CT*

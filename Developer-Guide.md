@@ -18,8 +18,8 @@ Guide for contributing to Aletheia development.
 
 ```
 Aletheia/
-├── extension-chrome-V3/   # Chrome Manifest V3 extension
-├── extension-firefox-V2/  # Firefox Manifest V2 extension
+├── extensions/chrome/     # Chrome Manifest V3 extension
+├── extensions/firefox/    # Firefox Manifest V2 extension
 ├── src/                   # Python backend source
 │   ├── guardrails/        # Safety and content filtering
 │   └── signal_inspector/  # Signal analysis logic
@@ -132,14 +132,14 @@ npm run lint
 1. Go to `chrome://extensions/`
 2. Enable Developer mode
 3. Click "Load unpacked"
-4. Select `extension-chrome-V3/`
+4. Select `extensions/chrome/`
 
 ### Load Extension in Firefox
 
 1. Go to `about:debugging`
 2. Click "This Firefox"
 3. Click "Load Temporary Add-on"
-4. Select `extension-firefox-V2/manifest.json`
+4. Select `extensions/firefox/manifest.json`
 
 ### Testing Changes
 
@@ -222,4 +222,4 @@ Hooks include:
 
 ---
 
-*Last updated: 2026-01-04 18:04 CT*
+*Last updated: 2026-01-06 10:28 CT*

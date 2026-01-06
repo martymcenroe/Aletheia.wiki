@@ -42,8 +42,8 @@ flowchart LR
 | `overlay.js` | UI rendering for analysis results |
 
 **Manifest versions:**
-- Chrome: Manifest V3 (`extension-chrome-V3/`)
-- Firefox: Manifest V2 (`extension-firefox-V2/`)
+- Chrome: Manifest V3 (`extensions/chrome/`)
+- Firefox: Manifest V2 (`extensions/firefox/`)
 
 ### Backend Services
 
@@ -139,4 +139,4 @@ See the [Developer Guide](Developer-Guide) for:
 
 ---
 
-*Last updated: 2026-01-04 19:10 CT*
+*Last updated: 2026-01-06 10:28 CT*

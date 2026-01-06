@@ -186,8 +186,8 @@ The API is currently unversioned (v1 implicit). Future breaking changes will use
 
 No official SDKs are currently provided. The extension source code serves as a reference implementation.
 
-See: `extension-chrome-V3/service-worker.js`
+See: `extensions/chrome/service-worker.js`
 
 ---
 
-*Last updated: 2026-01-04 18:04 CT*
+*Last updated: 2026-01-06 10:28 CT*

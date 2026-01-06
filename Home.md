@@ -23,7 +23,7 @@ Aletheia is an AI-powered browser extension that helps users understand the hist
 
 - **Etymology Analysis** — Understand the origins and evolution of words
 - **Context-Aware** — Considers the surrounding text for disambiguation
-- **Privacy-First** — Minimal permissions, no persistent user data storage
+- **Privacy-First** — Minimal permissions, limited data retention with automatic 30-day expiry
 - **Multi-Browser** — Supports Chrome (Manifest V3) and Firefox (Manifest V2)
 - **Educational Focus** — Designed to inform, not judge
 
@@ -80,4 +80,4 @@ Aletheia is open source under the [MIT License](https://github.com/martymcenroe/
 
 ---
 
-*Last updated: 2026-01-04 19:02 CT*
+*Last updated: 2026-01-06 10:28 CT*
