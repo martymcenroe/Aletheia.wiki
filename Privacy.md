@@ -68,6 +68,20 @@ Aletheia stores data in two locations with different purposes and retention poli
 | AWS Bedrock | Selected text, context | Text not used for model training |
 | AWS Lambda | All request data | Processed per our retention policy |
 | AWS DynamoDB | Stored analytics data | Encrypted at rest |
+| AWS X-Ray | Performance metadata only | No user content traced |
+
+---
+
+## Limited Use Disclosure
+
+The use of information received from Google APIs will adhere to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data/), including the Limited Use requirements.
+
+We collect only **non-PII performance metadata** (latency, token counts) via AWS X-Ray for the sole purpose of improving extension stability. This telemetry:
+
+- Contains **no user content** (no selected text, URLs, or AI responses)
+- Contains **no personally identifiable information**
+- Is used **exclusively** for debugging and performance optimization
+- Is **not sold, shared, or used for advertising**
 
 ---
 
@@ -147,5 +161,7 @@ For privacy questions or data requests:
 ---
 
 ## Last Updated
+
+**2026-01-06 10:31 CT** — Added Limited Use Disclosure for AWS X-Ray telemetry per Chrome Web Store 2026 requirements.
 
 **2026-01-04 19:10 CT** — Privacy policy established with 30-day retention, anonymization, and GDPR process.
