@@ -107,3 +107,7 @@ See our [Contributing Guide](Contributing) for information on:
 ### I found a security vulnerability
 
 Please report security issues privately using [GitHub's Security Advisory feature](https://github.com/martymcenroe/Aletheia/security). Do not create public issues for security vulnerabilities.
+
+---
+
+*Last updated: 2026-01-04 19:10 CT*

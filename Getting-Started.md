@@ -115,3 +115,7 @@ Aletheia requests minimal permissions:
 - Read the [User Guide](User-Guide) for detailed usage instructions
 - Check the [FAQ](FAQ) for common questions
 - Report issues on [GitHub](https://github.com/martymcenroe/Aletheia/issues)
+
+---
+
+*Last updated: 2026-01-04 18:04 CT*

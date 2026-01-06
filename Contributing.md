@@ -150,3 +150,7 @@ Be respectful and constructive. We're building something to help people understa
 - Check the [FAQ](FAQ)
 - Open a [discussion](https://github.com/martymcenroe/Aletheia/discussions)
 - Review the [Developer Guide](Developer-Guide)
+
+---
+
+*Last updated: 2026-01-04 18:04 CT*

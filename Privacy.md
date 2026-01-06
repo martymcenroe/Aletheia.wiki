@@ -148,4 +148,4 @@ For privacy questions or data requests:
 
 ## Last Updated
 
-January 2026
+**2026-01-04 19:10 CT** — Privacy policy established with 30-day retention, anonymization, and GDPR process.

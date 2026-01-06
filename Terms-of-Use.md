@@ -73,4 +73,4 @@ Questions about these terms? Open an issue on [GitHub](https://github.com/martym
 
 ## Last Updated
 
-January 2026
+**2026-01-04 19:10 CT** — Terms established with adult content restrictions and acceptable use policy.

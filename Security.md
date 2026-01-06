@@ -118,3 +118,7 @@ We appreciate responsible disclosure and will acknowledge security researchers w
 ## Contact
 
 For security concerns, use [Private Vulnerability Reporting](https://github.com/martymcenroe/Aletheia/security) or contact the repository owner via GitHub.
+
+---
+
+*Last updated: 2026-01-04 19:10 CT*

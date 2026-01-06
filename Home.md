@@ -77,3 +77,7 @@ Aletheia is open source under the [MIT License](https://github.com/martymcenroe/
 - [GitHub Repository](https://github.com/martymcenroe/Aletheia)
 - [Report a Security Vulnerability](https://github.com/martymcenroe/Aletheia/security)
 - [Open Issues](https://github.com/martymcenroe/Aletheia/issues)
+
+---
+
+*Last updated: 2026-01-04 19:02 CT*

@@ -219,3 +219,7 @@ Hooks include:
 - Check existing [issues](https://github.com/martymcenroe/Aletheia/issues)
 - Read the [Architecture](Architecture) documentation
 - Review [ADRs](https://github.com/martymcenroe/Aletheia/tree/main/docs) in `/docs`
+
+---
+
+*Last updated: 2026-01-04 18:04 CT*

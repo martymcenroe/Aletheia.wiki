@@ -99,3 +99,7 @@ You can configure which sites Aletheia operates on:
 - **Bug reports**: [GitHub Issues](https://github.com/martymcenroe/Aletheia/issues)
 - **Feature requests**: [GitHub Discussions](https://github.com/martymcenroe/Aletheia/discussions)
 - **Security issues**: [Security Policy](Security)
+
+---
+
+*Last updated: 2026-01-04 18:04 CT*
