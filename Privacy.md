@@ -58,7 +58,7 @@ Aletheia stores data in two locations with different purposes and retention poli
 ### How Text is Analyzed
 
 1. You select text and click "Explain with AI"
-2. Selected text + surrounding paragraph + page URL sent to AWS
+2. Selected text + surrounding text + page URL sent to AWS
 3. Selected text, URL, and safety scores stored with your session ID
 4. AI generates etymology analysis
 5. Response displayed to you (not currently stored - see [Issue #178](https://github.com/martymcenroe/Aletheia/issues/178))
@@ -160,7 +160,7 @@ For privacy questions or data requests:
 
 - [GDPR Data Erasure Process (Issue #147)](https://github.com/martymcenroe/Aletheia/issues/147)
 - [AWS Bedrock Data Handling (Issue #148)](https://github.com/martymcenroe/Aletheia/issues/148)
-- [Store surrounding paragraph (Issue #177)](https://github.com/martymcenroe/Aletheia/issues/177)
+- [Store surrounding text (Issue #177)](https://github.com/martymcenroe/Aletheia/issues/177)
 - [Store AI response (Issue #178)](https://github.com/martymcenroe/Aletheia/issues/178)
 
 ---
