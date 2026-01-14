@@ -46,7 +46,7 @@ Aletheia is an AI-powered browser extension that helps users understand the hist
 |-------|------------|
 | **Frontend** | Browser Extension (JavaScript) |
 | **Backend** | AWS Lambda (Python 3.12) |
-| **AI** | AWS Bedrock (Claude 3 Haiku) |
+| **AI** | AWS Bedrock (Amazon Nova Micro) |
 | **State** | AWS DynamoDB |
 | **Security** | CloudFront + WAF |
 

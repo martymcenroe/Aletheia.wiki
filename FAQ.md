@@ -29,7 +29,7 @@ Aletheia only processes pages where you explicitly select and analyze text. For 
 
 ### Where is my data sent?
 
-Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock (Claude 3 Haiku) does not use your text for model training.
+Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock (Amazon Nova Micro) does not use your text for model training.
 
 ### How long is my data stored?
 
@@ -57,7 +57,7 @@ We deliberately avoid requesting broader permissions like `<all_urls>`.
 
 ### What AI model does Aletheia use?
 
-Aletheia uses Claude 3 Haiku via AWS Bedrock. This model is optimized for fast, accurate language analysis.
+Aletheia uses Amazon Nova Micro via AWS Bedrock. This model is optimized for fast, accurate language analysis.
 
 ### Is Aletheia open source?
 

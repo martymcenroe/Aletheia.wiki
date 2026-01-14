@@ -15,7 +15,7 @@ flowchart LR
     subgraph AWS
         B[CloudFront + WAF]
         C[Lambda<br/>Python 3.12]
-        D[Bedrock<br/>Claude Haiku]
+        D[Bedrock<br/>Nova Micro]
         E[(DynamoDB)]
     end
 
@@ -74,7 +74,7 @@ flowchart LR
 4. WAF validates request
 5. Lambda receives and validates input
 6. Guardrails check text safety
-7. Request sent to Bedrock (Claude Haiku)
+7. Request sent to Bedrock (Nova Micro)
 8. Response processed and returned
 9. Extension displays overlay
 
@@ -97,7 +97,7 @@ flowchart LR
 | 0202 | Minimal permission model |
 | 0203 | No PII stored in DynamoDB |
 | 0205 | Client-side content safety |
-| 0207 | Anthropic models (Claude Haiku) |
+| 0207 | Amazon Nova models (Nova Micro) |
 
 ### Security Stance
 
