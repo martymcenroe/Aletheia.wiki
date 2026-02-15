@@ -7,25 +7,25 @@ Technical overview of Aletheia's system design.
 ## System Overview
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph Client
-        A[Browser Extension]
+        A["Browser Extension"]
     end
 
     subgraph AWS
-        B[CloudFront + WAF]
-        C[Lambda<br/>Python 3.12]
-        D[Bedrock<br/>Nova Micro]
-        E[(DynamoDB)]
+        B["CloudFront + WAF"]
+        C["Lambda<br/>Python 3.12"]
+        D["Bedrock<br/>Nova Micro"]
+        E[("DynamoDB")]
     end
 
-    A -->|HTTPS| B
+    A -->|"HTTPS request"| B
     B --> C
     C --> D
     C -.-> E
-    D --> C
-    C --> B
-    B --> A
+    D -.->|"inference result"| C
+    C -.->|"response"| B
+    B -.->|"HTTPS response"| A
 ```
 
 ---
