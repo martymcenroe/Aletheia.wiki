@@ -1,6 +1,32 @@
 # Security
 
-Aletheia's security policy and practices.
+Aletheia treats security as architecture, not afterthought. Every layer — from the browser to the database — was designed with defense in depth, and every security decision is documented in an [Architecture Decision Record](https://github.com/martymcenroe/Aletheia/tree/main/docs/adrs).
+
+---
+
+## Defense in Depth: 7 Security Layers
+
+Requests pass through seven distinct security boundaries before reaching the AI model:
+
+```
+Browser Extension (CSP + minimal permissions)
+    → HTTPS (TLS 1.3)
+        → CloudFlare (DDoS mitigation + rate limiting)
+            → Origin Secret (shared secret header validation)
+                → JWT Authentication (HS256 token validation)
+                    → Input Validation (server-side sanitization)
+                        → AI Guardrails (content safety filtering)
+```
+
+| Layer | Technology | What It Stops |
+|-------|------------|---------------|
+| **1. Extension CSP** | Manifest V3 Content Security Policy | XSS, remote code injection |
+| **2. Transport** | HTTPS (TLS 1.3) | Eavesdropping, man-in-the-middle |
+| **3. Edge Protection** | CloudFlare Workers | DDoS, volumetric attacks, bot traffic |
+| **4. Origin Lockdown** | Shared secret header (Secrets Manager) | Direct Lambda access, bypassing edge |
+| **5. Authentication** | JWT (HS256) with dual-secret rotation | Unauthorized access, token forgery |
+| **6. Input Validation** | Server-side sanitization + length limits | Injection attacks, prompt manipulation |
+| **7. AI Guardrails** | Semantic content filtering + denylist | Misuse, harmful content generation |
 
 ---
 
@@ -37,27 +63,59 @@ Use GitHub's **Private Vulnerability Reporting**:
 
 | Measure | Implementation |
 |---------|----------------|
-| Minimal Permissions | No `<all_urls>`, only `activeTab` |
-| Content Security Policy | Strict CSP in Manifest V3 |
-| Input Validation | All user input validated |
-| No Remote Code | No `eval()` or remote scripts |
+| **Minimal Permissions** | Only `contextMenus`, `activeTab`, `storage` — no `<all_urls>`, no `tabs`, no browsing history |
+| **Content Security Policy** | Strict Manifest V3 CSP — no inline scripts, no remote code execution |
+| **No Dynamic Code** | Zero use of dynamic code evaluation or remote script loading |
+| **Input Validation** | All user input validated and length-bounded before transmission |
+| **Safe DOM Manipulation** | All UI rendering uses `textContent` and `createElement` — never raw HTML insertion |
+
+### Authentication & Authorization
+
+| Measure | Implementation |
+|---------|----------------|
+| **LinkedIn OAuth** | Industry-standard OAuth 2.0 flow via LinkedIn — no password storage |
+| **JWT Tokens** | HS256 signed tokens with configurable expiry, validated on every request |
+| **Dual-Secret Rotation** | Two signing secrets in AWS Secrets Manager — rotate one while the other validates |
+| **Token Validation** | Sub-millisecond local validation (<1ms) — no network round-trip per request |
+| **Feature-Flagged** | Auth can be toggled without redeployment via `AUTH_ENABLED` environment variable |
+
+### Edge & Network Security
+
+| Measure | Implementation |
+|---------|----------------|
+| **CloudFlare DDoS** | Enterprise-grade DDoS mitigation at the edge |
+| **Rate Limiting** | 3 requests per 10 seconds per IP (CloudFlare) + per-user multi-window caps (hourly/daily/monthly) |
+| **Origin Secret** | Lambda only accepts requests with a shared secret header injected by CloudFlare Worker |
+| **No Direct Access** | Lambda Function URL is not publicly discoverable — CloudFlare Worker is the only entry point |
 
 ### Backend Security
 
 | Measure | Implementation |
 |---------|----------------|
-| HTTPS Only | All API communication encrypted |
-| WAF Protection | AWS WAF for request filtering |
-| Rate Limiting | CloudFront rate limits |
-| Input Sanitization | Server-side validation |
+| **Secret Management** | All secrets in AWS Secrets Manager — never in code, environment variables, or config files |
+| **Input Sanitization** | Server-side validation of all request fields with strict schemas |
+| **Daily Token Cap** | DynamoDB atomic counters prevent runaway usage (per-user, per-day) |
+| **Anonymized Logging** | User IDs hashed via SHA-256 truncation before appearing in any log |
+| **Minimal IAM** | Lambda execution role scoped to exactly the DynamoDB tables and Secrets Manager paths required |
+
+### Billing Security
+
+| Measure | Implementation |
+|---------|----------------|
+| **Stripe Webhooks** | Signature verification on all webhook events — replay attacks rejected |
+| **Server-Side Only** | All billing logic runs server-side — no client-side price or tier manipulation |
+| **Grace Period** | Failed payments trigger grace period, not immediate lockout — prevents billing weaponization |
 
 ### Development Security
 
 | Measure | Implementation |
 |---------|----------------|
-| Secret Scanning | Gitleaks pre-commit hook |
-| Dependency Scanning | Dependabot enabled |
-| Code Review | Required for all PRs |
+| **Secret Scanning** | gitleaks pre-commit hook — blocks commits containing secrets |
+| **Static Analysis** | ruff (Python) + ESLint with security rules (JavaScript) |
+| **Type Checking** | mypy strict mode — catches type confusion vulnerabilities |
+| **Dependency Scanning** | Dependabot enabled for Python, JavaScript, and GitHub Actions |
+| **Code Review** | All changes require PR review before merge |
+| **975+ Tests** | Comprehensive test suite covering auth, billing, rate limiting, and guardrails |
 
 ---
 
@@ -69,6 +127,7 @@ Use GitHub's **Private Vulnerability Reporting**:
 - **Anonymization**: After 30 days, data cannot be linked to you
 - **No selling**: Data never sold or shared with third parties
 - **GDPR compliant**: Erasure requests honored within 30 days
+- **AWS Bedrock**: User prompts are NOT used for model training
 
 ### What We Store
 
@@ -82,13 +141,30 @@ Use GitHub's **Private Vulnerability Reporting**:
 
 | Service | Purpose | Data Sent |
 |---------|---------|-----------|
-| AWS Bedrock | AI analysis | Selected text, context |
-| AWS DynamoDB | Analytics storage | All request data |
-| CloudFront | CDN/Security | Request metadata |
+| **CloudFlare** | Edge security, rate limiting, DNS | Request metadata (IP, headers) |
+| **AWS Lambda** | Backend compute | Selected text, context |
+| **AWS Bedrock** | AI analysis (Anthropic Claude) | Selected text, surrounding context |
+| **AWS DynamoDB** | State storage | Request data, user records, billing state |
+| **AWS Secrets Manager** | Secret storage | None (secrets read by Lambda only) |
+| **Stripe** | Payment processing | Email, subscription tier (via Stripe SDK) |
 
 See [Privacy Policy](Privacy) for complete details.
 
-AWS Bedrock commitment: User prompts are NOT used for model training.
+---
+
+## Architecture Decision Records
+
+Security decisions are documented as ADRs with full rationale, alternatives considered, and consequences:
+
+| ADR | Decision |
+|-----|----------|
+| [10201](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10201-ADR-privacy-first-permissions.md) | Privacy-first minimal permissions (no `<all_urls>`) |
+| [10204](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10204-ADR-defense-funnel.md) | Defense funnel architecture (layered security) |
+| [10212](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10212-ADR-unified-v3-secure-dom.md) | Secure DOM manipulation (no raw HTML insertion) |
+| [10216](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10216-ADR-cloudflare-migration.md) | CloudFlare migration (replaced CloudFront + WAF) |
+| [10217](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10217-ADR-jwt-authentication.md) | JWT authentication (HS256, dual-secret rotation) |
+| [10218](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10218-ADR-daily-token-cap.md) | Daily token cap (DynamoDB atomic counters) |
+| [10219](https://github.com/martymcenroe/Aletheia/blob/main/docs/adrs/10219-ADR-auth-middleware-pattern.md) | Auth middleware pattern (decorator-based require_auth) |
 
 ---
 
@@ -97,7 +173,9 @@ AWS Bedrock commitment: User prompts are NOT used for model training.
 ### In Scope
 
 - The Aletheia browser extension (Chrome/Firefox)
-- The AWS Lambda backend
+- The AWS Lambda backend (Agent + Auth)
+- The CloudFlare Worker (edge proxy)
+- The Stripe billing integration
 - This repository's code and configuration
 
 ### Out of Scope
@@ -121,4 +199,4 @@ For security concerns, use [Private Vulnerability Reporting](https://github.com/
 
 ---
 
-*Last updated: 2026-01-04 19:10 CT*
+*Last updated: 2026-02-19*

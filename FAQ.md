@@ -10,7 +10,7 @@ Aletheia (Greek: ἀλήθεια) means "truth" or "disclosure" — the state of
 
 ### Is Aletheia free?
 
-Yes, Aletheia is free and open source under the MIT License.
+Aletheia has a **free tier** with generous daily limits — no account required. For heavier usage, a **premium subscription** is available via Stripe with higher rate limits and priority processing. See the [User Guide](User-Guide) for tier details.
 
 ### What browsers are supported?
 
@@ -25,11 +25,11 @@ Edge and other Chromium-based browsers may work but are not officially supported
 
 ### Does Aletheia track my browsing?
 
-Aletheia only processes pages where you explicitly select and analyze text. For each analysis, we store the selected text, surrounding paragraph, and page URL for internal analytics. Your user ID is removed within 30 days, anonymizing the data. See our [Privacy Policy](Privacy) for details.
+No. Aletheia only processes pages where you explicitly select and analyze text. It has no access to your browsing history, open tabs, or any page you don't interact with. For each analysis, we store the selected text, surrounding paragraph, and page URL for internal analytics. Your user ID is removed within 30 days, anonymizing the data. See our [Privacy Policy](Privacy) for details.
 
 ### Where is my data sent?
 
-Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock (Amazon Nova Micro) does not use your text for model training.
+Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock does not use your text for model training.
 
 ### How long is my data stored?
 
@@ -49,7 +49,11 @@ No. Aletheia does not sell, share, or monetize user data in any way.
 | `activeTab` | To read the text you've selected (only on the current tab) |
 | `storage` | To save your preferences locally on your device |
 
-We deliberately avoid requesting broader permissions like `<all_urls>`.
+We deliberately avoid requesting broader permissions like `<all_urls>` or `tabs`. The extension cannot see your browsing history or read pages you haven't interacted with.
+
+### How is my account secured?
+
+Aletheia uses **LinkedIn OAuth** for sign-in — we never see or store your password. After authentication, a **JWT token** is issued and validated locally in under 1 millisecond. Tokens are signed with secrets stored in AWS Secrets Manager, with support for dual-secret rotation (zero-downtime key changes).
 
 ---
 
@@ -57,11 +61,15 @@ We deliberately avoid requesting broader permissions like `<all_urls>`.
 
 ### What AI model does Aletheia use?
 
-Aletheia uses Amazon Nova Micro via AWS Bedrock. This model is optimized for fast, accurate language analysis.
+Aletheia uses **Anthropic Claude** via AWS Bedrock. This provides high-quality language analysis with the privacy guarantee that user prompts are not used for model training.
+
+### How many security layers does Aletheia have?
+
+Seven. Requests pass through CloudFlare DDoS protection, IP rate limiting, origin secret validation, JWT authentication, input validation, server-side sanitization, and AI content guardrails before reaching the model. See the [Security](Security) page for the full breakdown.
 
 ### Is Aletheia open source?
 
-Yes! The full source code is available at [github.com/martymcenroe/Aletheia](https://github.com/martymcenroe/Aletheia).
+Yes! The full source code is available at [github.com/martymcenroe/Aletheia](https://github.com/martymcenroe/Aletheia) under the MIT License.
 
 ### Can I self-host the backend?
 
@@ -70,6 +78,22 @@ The backend is designed to run on AWS Lambda. Self-hosting instructions are avai
 ### Why are there two extension versions?
 
 Chrome requires Manifest V3 for new extensions, while Firefox still uses Manifest V2. We maintain both to support all users.
+
+---
+
+## Billing & Subscriptions
+
+### How does billing work?
+
+Premium subscriptions are managed through **Stripe**. You can upgrade via the extension or at [aletheia.study](https://aletheia.study). Stripe handles all payment processing — Aletheia never sees your card details.
+
+### What happens if my payment fails?
+
+A **grace period** activates, giving you time to update your payment method. You won't be immediately locked out.
+
+### Can I cancel anytime?
+
+Yes. Cancellation takes effect at the end of your current billing period.
 
 ---
 
@@ -110,4 +134,4 @@ Please report security issues privately using [GitHub's Security Advisory featur
 
 ---
 
-*Last updated: 2026-01-04 19:10 CT*
+*Last updated: 2026-02-19*

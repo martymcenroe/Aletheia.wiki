@@ -2,7 +2,40 @@
 
 > **Aletheia** (Greek: ἀλήθεια) — "truth" or "disclosure" — the state of not being hidden.
 
-Aletheia is an AI-powered browser extension that helps users understand the historical context and etymology of words and phrases. It acts as a "Digital Etymologist," providing educational insights about language evolution and cultural context embedded in everyday terminology.
+Aletheia is an AI-powered browser extension that reveals the hidden history behind everyday language. Select text on any webpage, right-click "Explain with AI", and get etymology-rich analysis powered by a privacy-first serverless backend.
+
+**[Try it →](https://aletheia.study)** | **[View Source](https://github.com/martymcenroe/Aletheia)** | **[Privacy Policy](Privacy)**
+
+---
+
+## For Different Audiences
+
+### Readers Who Care About Privacy
+
+You shouldn't have to choose between useful AI tools and your privacy. Aletheia was built with [7 security layers](Security), [minimal browser permissions](Security#extension-security), and a 30-day data retention policy. We never sell data, we anonymize logs, and AWS Bedrock guarantees your text is never used for model training.
+
+- [Privacy Policy](Privacy) — What we collect, how long we keep it, your rights
+- [Security Architecture](Security) — 7 layers from browser to database
+- [FAQ: Privacy & Security](FAQ#privacy--security) — Plain-language answers
+- [20 Architecture Decision Records](https://github.com/martymcenroe/Aletheia/tree/main/docs/adrs) — Every security choice documented with rationale
+
+### Publishers & Licensing Partners
+
+Aletheia's context engine can enhance reader engagement for digital publishers. The architecture is designed for white-label integration: a stateless Lambda backend, configurable rate limiting, and tenant-aware authentication.
+
+- [Architecture](Architecture) — CloudFlare → Lambda → Bedrock pipeline
+- [API Reference](API-Reference) — RESTful endpoints for analysis, auth, billing, admin
+- [Security](Security) — Enterprise-grade defense in depth with documented ADRs
+- [Developer Guide](Developer-Guide) — 975+ tests, 12 pre-commit hooks, CI/CD pipeline
+
+### Hiring Managers & Technical Evaluators
+
+This project demonstrates production-grade engineering across the full stack: browser extension development (MV3), serverless architecture (Lambda + DynamoDB), edge computing (CloudFlare Workers), OAuth + JWT authentication, Stripe billing integration, and AI orchestration (LangGraph + Bedrock). Built using an [AI-as-Workforce methodology](https://github.com/martymcenroe/AssemblyZero) with multi-agent orchestration and adversarial code review.
+
+- [Architecture](Architecture) — System design with C4 diagrams and data flow
+- [ADRs](https://github.com/martymcenroe/Aletheia/tree/main/docs/adrs) — 20 architecture decision records showing design thinking
+- [Security](Security) — Defense in depth across 7 layers
+- [Developer Guide](Developer-Guide) — Test infrastructure, CI pipeline, code quality
 
 ---
 
@@ -76,6 +109,7 @@ Aletheia is in **active development**, targeting Chrome Web Store and Firefox Ad
 | JWT Authentication | ✅ Complete |
 | Tiered Rate Limiting | ✅ Complete |
 | Stripe Billing | ✅ Complete |
+| Observability (CloudWatch + Alerting) | ✅ Complete |
 | Admin Dashboard | ✅ Complete |
 | Store Submission | 🔄 In Progress |
 
@@ -95,5 +129,7 @@ Aletheia is open source under the [MIT License](https://github.com/martymcenroe/
 - [Open Issues](https://github.com/martymcenroe/Aletheia/issues)
 
 ---
+
+*Built by [Marty McEnroe](https://github.com/martymcenroe) using the [AI-as-Workforce](https://github.com/martymcenroe/AssemblyZero) development paradigm.*
 
 *Last updated: 2026-02-19*
