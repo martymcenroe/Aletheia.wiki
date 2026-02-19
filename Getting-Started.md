@@ -15,11 +15,11 @@ This guide will help you install and configure Aletheia.
 
 ### Chrome Web Store (Recommended)
 
-> *Coming soon* - Store submission in progress
+> *Coming soon* — Store submission in progress
 
 ### Firefox Add-ons
 
-> *Coming soon* - Store submission in progress
+> *Coming soon* — Store submission in progress
 
 ### Manual Installation (Development)
 
@@ -61,13 +61,15 @@ For developers who want to test the latest version:
 
 ## First Use
 
-1. **Navigate** to any webpage with text content
+1. **Sign in** — Click the Aletheia icon and sign in with LinkedIn (required for API access)
 
-2. **Select** a word or phrase you want to analyze
+2. **Navigate** to any webpage with text content
 
-3. **Right-click** and choose **"Explain with AI"** from the context menu
+3. **Select** a word or phrase you want to analyze
 
-4. **View** the analysis overlay showing:
+4. **Right-click** and choose **"Explain with AI"** from the context menu
+
+5. **View** the analysis overlay showing:
    - Signal indicator (educational context level)
    - Etymology gem (key historical insight)
    - Full context explanation
@@ -84,7 +86,7 @@ Aletheia requests minimal permissions:
 | `activeTab` | Access selected text on current tab only |
 | `storage` | Save your preferences locally |
 
-**Privacy note:** Aletheia does NOT request `<all_urls>` or blanket host permissions.
+**Privacy note:** Aletheia does NOT request `<all_urls>` or blanket host permissions. See [Privacy Policy](Privacy) for full details.
 
 ---
 
@@ -105,8 +107,13 @@ Aletheia requests minimal permissions:
 ### Analysis not loading
 
 - Check your internet connection
-- The backend may be experiencing high traffic
-- Try again in a few moments
+- Verify you're signed in (click the Aletheia icon to check)
+- You may have hit a rate limit — check the error message for reset time
+
+### "Unauthorized" error
+
+- Your JWT may have expired (24-hour lifetime)
+- Click the Aletheia icon → Sign Out → Sign In again
 
 ---
 
@@ -118,4 +125,4 @@ Aletheia requests minimal permissions:
 
 ---
 
-*Last updated: 2026-01-06 10:28 CT*
+*Last updated: 2026-02-19*

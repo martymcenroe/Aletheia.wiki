@@ -14,7 +14,9 @@ Aletheia is an AI-powered browser extension that helps users understand the hist
 | [User Guide](User-Guide) | How to use Aletheia |
 | [Architecture](Architecture) | Technical system design |
 | [Developer Guide](Developer-Guide) | Contributing and development |
+| [API Reference](API-Reference) | Backend API documentation |
 | [Security](Security) | Security policy and practices |
+| [Privacy](Privacy) | Privacy policy |
 | [FAQ](FAQ) | Frequently asked questions |
 
 ---
@@ -23,9 +25,13 @@ Aletheia is an AI-powered browser extension that helps users understand the hist
 
 - **Etymology Analysis** — Understand the origins and evolution of words
 - **Context-Aware** — Considers the surrounding text for disambiguation
-- **Privacy-First** — Minimal permissions, limited data retention with automatic 30-day expiry
+- **Privacy-First** — Minimal permissions, anonymized logging, no browsing history access
 - **Multi-Browser** — Supports Chrome (Manifest V3) and Firefox (Manifest V2)
 - **Educational Focus** — Designed to inform, not judge
+- **JWT Authentication** — LinkedIn OAuth sign-in with sub-millisecond local validation
+- **Tiered Subscriptions** — Free tier with generous limits, premium via Stripe
+- **Rate Limiting** — Per-user multi-window caps (hourly, daily, monthly)
+- **Admin Dashboard** — CloudWatch metrics, subscription management, ID resolution tools
 
 ---
 
@@ -45,16 +51,19 @@ Aletheia is an AI-powered browser extension that helps users understand the hist
 | Layer | Technology |
 |-------|------------|
 | **Frontend** | Browser Extension (JavaScript) |
-| **Backend** | AWS Lambda (Python 3.12) |
-| **AI** | AWS Bedrock (Amazon Nova Micro) |
-| **State** | AWS DynamoDB |
-| **Security** | CloudFront + WAF |
+| **Edge** | CloudFlare Workers (rate limiting, DDoS protection) |
+| **Backend** | AWS Lambda (Python 3.12) — Agent + Auth |
+| **AI** | AWS Bedrock (Anthropic Claude) |
+| **State** | AWS DynamoDB (agent state, users, token cap, coupons) |
+| **Auth** | LinkedIn OAuth → JWT (HS256) → Secrets Manager |
+| **Billing** | Stripe (subscriptions, webhooks, checkout) |
+| **Observability** | CloudWatch (EMF metrics, X-Ray, 14-day retention) |
 
 ---
 
 ## Project Status
 
-Aletheia is currently in **active development**, targeting Chrome Web Store and Firefox Add-ons submission.
+Aletheia is in **active development**, targeting Chrome Web Store and Firefox Add-ons publication.
 
 | Milestone | Status |
 |-----------|--------|
@@ -62,7 +71,13 @@ Aletheia is currently in **active development**, targeting Chrome Web Store and 
 | AWS Backend | ✅ Complete |
 | Digital Etymologist | ✅ Complete |
 | Security Hardening | ✅ Complete |
-| Store Compliance | 🔄 In Progress |
+| CloudFlare Migration | ✅ Complete |
+| LinkedIn OAuth | ✅ Complete |
+| JWT Authentication | ✅ Complete |
+| Tiered Rate Limiting | ✅ Complete |
+| Stripe Billing | ✅ Complete |
+| Admin Dashboard | ✅ Complete |
+| Store Submission | 🔄 In Progress |
 
 ---
 
@@ -75,9 +90,10 @@ Aletheia is open source under the [MIT License](https://github.com/martymcenroe/
 ## Links
 
 - [GitHub Repository](https://github.com/martymcenroe/Aletheia)
+- [aletheia.study](https://aletheia.study)
 - [Report a Security Vulnerability](https://github.com/martymcenroe/Aletheia/security)
 - [Open Issues](https://github.com/martymcenroe/Aletheia/issues)
 
 ---
 
-*Last updated: 2026-01-06 10:28 CT*
+*Last updated: 2026-02-19*

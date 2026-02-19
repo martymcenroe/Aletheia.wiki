@@ -42,6 +42,56 @@ Detailed context including:
 
 ---
 
+## Account & Authentication
+
+### Signing In
+
+1. Click the Aletheia icon in your browser toolbar
+2. Click **Sign In with LinkedIn**
+3. Authorize Aletheia on LinkedIn's OAuth page
+4. You're signed in — a JWT token is stored locally for 24 hours
+
+### Signing Out
+
+1. Click the Aletheia icon in your toolbar
+2. Click **Sign Out**
+3. Your local token is cleared
+
+### Why LinkedIn?
+
+LinkedIn OAuth provides identity verification without requiring a separate account. Aletheia stores only your LinkedIn user ID (a pseudonymous identifier) — no profile data, no connections, no activity.
+
+---
+
+## Subscription Tiers
+
+### Free Tier
+
+- 3 analyses per hour
+- 20 analyses per day
+- 100 analyses per month
+- Full etymology analysis
+- All features included
+
+### Premium Tier
+
+- 30 analyses per hour
+- 500 analyses per day
+- 5,000 analyses per month
+- Priority support
+
+### Upgrading
+
+1. Click the Aletheia icon → **Upgrade**
+2. Complete checkout via Stripe
+3. Your tier updates immediately on next sign-in
+
+### Rate Limit Reached?
+
+When you hit a limit, you'll see a message indicating which window (hourly, daily, or monthly) was exceeded and when it resets. You can upgrade to premium for higher limits.
+
+---
+
 ## Best Practices
 
 ### What to Analyze
@@ -66,40 +116,28 @@ Aletheia works best with:
 ### What Aletheia Does
 
 - Sends selected text to AWS for AI analysis
-- Displays results in a temporary overlay
-- Stores your preferences locally
+- Authenticates you via LinkedIn OAuth (one-time)
+- Tracks usage counts per tier (anonymized in logs)
+- Stores your preferences locally in browser storage
 
 ### What Aletheia Does NOT Do
 
 - Track your browsing history
-- Store your selections permanently
+- Store your selected text permanently
 - Share data with third parties
 - Access pages you don't explicitly analyze
+- Store your LinkedIn profile information
 
----
-
-## Keyboard Shortcuts
-
-> *Coming soon* - Keyboard shortcuts are planned for a future release
-
----
-
-## Allowlist Management
-
-You can configure which sites Aletheia operates on:
-
-1. Click the Aletheia icon in your toolbar
-2. Access Settings
-3. Manage your site allowlist
+For full details, see the [Privacy Policy](Privacy).
 
 ---
 
 ## Feedback and Support
 
 - **Bug reports**: [GitHub Issues](https://github.com/martymcenroe/Aletheia/issues)
-- **Feature requests**: [GitHub Discussions](https://github.com/martymcenroe/Aletheia/discussions)
+- **Feature requests**: [GitHub Issues](https://github.com/martymcenroe/Aletheia/issues)
 - **Security issues**: [Security Policy](Security)
 
 ---
 
-*Last updated: 2026-01-04 18:04 CT*
+*Last updated: 2026-02-19*
