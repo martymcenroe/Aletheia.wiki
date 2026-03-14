@@ -63,7 +63,7 @@ Use GitHub's **Private Vulnerability Reporting**:
 
 | Measure | Implementation |
 |---------|----------------|
-| **Minimal Permissions** | Only `contextMenus`, `activeTab`, `storage` — no `<all_urls>`, no `tabs`, no browsing history |
+| **Minimal Permissions** | Chrome: 7 permissions (`activeTab`, `tabs`, `scripting`, `contextMenus`, `storage`, `identity`, `notifications`). Firefox: 5 (`activeTab`, `tabs`, `scripting`, `contextMenus`, `storage`). No `<all_urls>`, no browsing history. |
 | **Content Security Policy** | Strict Manifest V3 CSP — no inline scripts, no remote code execution |
 | **No Dynamic Code** | Zero use of dynamic code evaluation or remote script loading |
 | **Input Validation** | All user input validated and length-bounded before transmission |
@@ -115,7 +115,7 @@ Use GitHub's **Private Vulnerability Reporting**:
 | **Type Checking** | mypy strict mode — catches type confusion vulnerabilities |
 | **Dependency Scanning** | Dependabot enabled for Python, JavaScript, and GitHub Actions |
 | **Code Review** | All changes require PR review before merge |
-| **975+ Tests** | Comprehensive test suite covering auth, billing, rate limiting, and guardrails |
+| **980+ Tests** | Comprehensive test suite covering auth, billing, rate limiting, GDPR erasure, and guardrails |
 
 ---
 
@@ -123,30 +123,35 @@ Use GitHub's **Private Vulnerability Reporting**:
 
 ### Data Handling
 
-- **Limited retention**: User data stored ≤30 days, then user ID removed (anonymized)
-- **Anonymization**: After 30 days, data cannot be linked to you
+- **Analysis data retention**: Analysis text and AI responses stored ≤30 days, then auto-deleted via DynamoDB TTL
+- **Account data retention**: Profile and billing data retained until you delete your account via `DELETE /my-data`
+- **Complete GDPR erasure**: `DELETE /my-data` removes data from all four tables, cancels Stripe subscriptions
 - **No selling**: Data never sold or shared with third parties
-- **GDPR compliant**: Erasure requests honored within 30 days
-- **AWS Bedrock**: User prompts are NOT used for model training
+- **No model training**: Neither AWS nor Anthropic uses your data for model training (Bedrock guarantee)
 
 ### What We Store
 
-| Data | Retention | Anonymization |
-|------|-----------|---------------|
-| Selected text | ≤30 days | User ID removed |
-| Surrounding paragraph | ≤30 days | User ID removed |
-| Page URL | ≤30 days | User ID removed |
+| Data | Retention | Location |
+|------|-----------|----------|
+| Selected text + AI response | ≤30 days (TTL) | AletheiaAgentState |
+| Page URL, title, context | ≤30 days (TTL) | AletheiaAgentState |
+| LinkedIn profile (name, email, picture) | Until account deletion | aletheia-users |
+| Stripe customer/subscription IDs | Until account deletion | aletheia-users |
+| Rate limit counters | Hours to days (TTL) | aletheia-token-cap |
+| Coupon redemption records | Until account deletion | aletheia-coupons |
 
 ### Third-Party Services
 
 | Service | Purpose | Data Sent |
 |---------|---------|-----------|
-| **CloudFlare** | Edge security, rate limiting, DNS | Request metadata (IP, headers) |
-| **AWS Lambda** | Backend compute | Selected text, context |
-| **AWS Bedrock** | AI analysis (Anthropic Claude) | Selected text, surrounding context |
-| **AWS DynamoDB** | State storage | Request data, user records, billing state |
+| **CloudFlare** | Edge security, rate limiting, DNS | All request/response traffic (proxy) |
+| **AWS Lambda** | Backend compute | Selected text, context, auth tokens |
+| **AWS Bedrock** | AI analysis (Nova Micro, Claude Haiku 4.5, Claude Opus 4.6) | Selected text, surrounding context |
+| **Anthropic (via Bedrock)** | Claude model provider | Selected text, surrounding context |
+| **AWS DynamoDB** | Data storage | Analysis records, user profiles, rate limits, coupons |
 | **AWS Secrets Manager** | Secret storage | None (secrets read by Lambda only) |
-| **Stripe** | Payment processing | Email, subscription tier (via Stripe SDK) |
+| **LinkedIn** | OAuth authentication | OAuth credentials; returns user PII |
+| **Stripe** | Payment processing | Email (checkout pre-fill), subscription data |
 
 See [Privacy Policy](Privacy) for complete details.
 
@@ -199,4 +204,4 @@ For security concerns, use [Private Vulnerability Reporting](https://github.com/
 
 ---
 
-*Last updated: 2026-02-19*
+*Last updated: 2026-03-13 — Updated permissions list (7 Chrome / 5 Firefox), privacy commitments (analysis vs account retention), third-party services (added LinkedIn, Anthropic), GDPR erasure details, test count.*

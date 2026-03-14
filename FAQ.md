@@ -15,7 +15,7 @@ Aletheia has a **free tier** with generous daily limits — no account required.
 ### What browsers are supported?
 
 - Chrome 88+ (Manifest V3)
-- Firefox 109+ (Manifest V2)
+- Firefox 140+ (Manifest V3)
 
 Edge and other Chromium-based browsers may work but are not officially supported.
 
@@ -25,17 +25,17 @@ Edge and other Chromium-based browsers may work but are not officially supported
 
 ### Does Aletheia track my browsing?
 
-No. Aletheia only processes pages where you explicitly select and analyze text. It has no access to your browsing history, open tabs, or any page you don't interact with. For each analysis, we store the selected text, surrounding paragraph, and page URL for internal analytics. Your user ID is removed within 30 days, anonymizing the data. See our [Privacy Policy](Privacy) for details.
+No. Aletheia only processes pages where you explicitly select and analyze text. It has no access to your browsing history or any page you don't interact with. For each analysis, we store the selected text, surrounding context, page URL, and page title. Analysis data is automatically deleted after 30 days. See our [Privacy Policy](Privacy) for details.
 
 ### Where is my data sent?
 
-Selected text, surrounding context, and page URL are sent to AWS for AI processing and stored for analytics. Data is retained with your user ID for up to 30 days, after which your ID is removed and the data is anonymized. AWS Bedrock does not use your text for model training.
+Selected text, surrounding context, page URL, and page title are sent to AWS Bedrock for AI processing. If you sign in with LinkedIn, your profile data (user ID, name, email, picture) is stored in our database until you delete your account. AWS Bedrock (Amazon and Anthropic) does not use your text for model training. All traffic is proxied through CloudFlare. See the [Privacy page](Privacy) for the full third-party services list.
 
 ### How long is my data stored?
 
-- **With user ID:** Up to 30 days
-- **Anonymized:** May be retained for aggregate analytics (user ID removed)
-- **On request:** Deleted entirely via GDPR erasure request
+- **Analysis data:** 30 days, then automatically deleted
+- **Account data (profile, billing):** Until you delete your account or request erasure via `DELETE /my-data`
+- **Rate limit counters:** Hours to days (auto-expire)
 
 ### Does Aletheia sell my data?
 
@@ -43,13 +43,26 @@ No. Aletheia does not sell, share, or monetize user data in any way.
 
 ### Why does Aletheia need the permissions it requests?
 
+**All browsers (Chrome & Firefox):**
+
 | Permission | Why It's Needed |
 |------------|-----------------|
-| `contextMenus` | To add "Explain with AI" to your right-click menu |
-| `activeTab` | To read the text you've selected (only on the current tab) |
-| `storage` | To save your preferences locally on your device |
+| `activeTab` | Access the current tab when you invoke the extension |
+| `tabs` | Detect page navigation for overlay lifecycle and content script injection |
+| `scripting` | Execute content scripts to extract selected text and display overlays |
+| `contextMenus` | Add "Explain with AI" to your right-click menu |
+| `storage` | Save preferences, auth tokens, and domain allowlist locally |
 
-We deliberately avoid requesting broader permissions like `<all_urls>` or `tabs`. The extension cannot see your browsing history or read pages you haven't interacted with.
+**Chrome only:**
+
+| Permission | Why It's Needed |
+|------------|-----------------|
+| `identity` | LinkedIn OAuth authentication flow |
+| `notifications` | Display analysis completion notifications |
+
+**Remote access:** The extension communicates only with `api.aletheia.study` — no other remote servers.
+
+The extension cannot see your browsing history or read pages you haven't interacted with.
 
 ### How is my account secured?
 
@@ -61,7 +74,7 @@ Aletheia uses **LinkedIn OAuth** for sign-in — we never see or store your pass
 
 ### What AI model does Aletheia use?
 
-Aletheia uses **Anthropic Claude** via AWS Bedrock. This provides high-quality language analysis with the privacy guarantee that user prompts are not used for model training.
+Aletheia uses three AI models via **AWS Bedrock**: **Amazon Nova Micro** for standard analysis, **Anthropic Claude Haiku 4.5** for standard analysis, and **Anthropic Claude Opus 4.6** for deep poetic and literary analysis. AWS Bedrock guarantees that none of these models train on your data.
 
 ### How many security layers does Aletheia have?
 
@@ -69,7 +82,7 @@ Seven. Requests pass through CloudFlare DDoS protection, IP rate limiting, origi
 
 ### Is Aletheia open source?
 
-Yes! The full source code is available at [github.com/martymcenroe/Aletheia](https://github.com/martymcenroe/Aletheia) under the MIT License.
+Yes! The full source code is available at [github.com/martymcenroe/Aletheia](https://github.com/martymcenroe/Aletheia) under the [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/) license.
 
 ### Can I self-host the backend?
 
@@ -77,7 +90,7 @@ The backend is designed to run on AWS Lambda. Self-hosting instructions are avai
 
 ### Why are there two extension versions?
 
-Chrome requires Manifest V3 for new extensions, while Firefox still uses Manifest V2. We maintain both to support all users.
+Chrome and Firefox both use Manifest V3 but have slightly different API surfaces (e.g., Chrome uses `chrome.identity` for OAuth while Firefox uses a tabs-based flow). We maintain separate builds to handle these differences.
 
 ---
 
@@ -134,4 +147,4 @@ Please report security issues privately using [GitHub's Security Advisory featur
 
 ---
 
-*Last updated: 2026-02-19*
+*Last updated: 2026-03-13 — Updated permissions (all 7 Chrome / 5 Firefox), AI models (3 named), license (PolyForm), Firefox MV3, data retention, third-party services.*

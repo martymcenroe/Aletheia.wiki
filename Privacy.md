@@ -2,54 +2,70 @@
 
 Aletheia's privacy policy and data handling practices.
 
+**Canonical privacy policy:** [aletheia.study/privacy.html](https://aletheia.study/privacy.html)
+
 ---
 
 ## Our Commitment
 
-Aletheia is designed with privacy as a core principle. We collect limited data for service operation and internal analytics, with automatic anonymization to protect user identity.
+Aletheia is designed with privacy as a core principle. We collect only what is necessary to provide the service, and we are transparent about every detail.
 
 ---
 
-## Data Storage
+## Data Collection
 
-### What We Store
+### Selection-Based Analysis
 
-Aletheia stores data in two locations with different purposes and retention policies.
+When you select text and choose "Explain with AI", the following is sent to our servers:
 
-#### Backend Storage (AWS)
+| Data | Purpose |
+|------|---------|
+| Selected text | AI analysis |
+| Surrounding context (~2,000 chars) | Word sense disambiguation |
+| Page URL | Source attribution |
+| Page title | Context for analysis |
+| Page metadata signals (noarchive) | Publisher preference detection |
 
-| Data | Purpose | Retention | Anonymization |
-|------|---------|-----------|---------------|
-| Selected text | Analytics, service improvement | ≤30 days with user ID | User ID removed after ≤30 days |
-| Page URL | Source attribution | ≤30 days with user ID | User ID removed after ≤30 days |
-| Session ID | Request correlation | ≤30 days | Anonymized with user ID |
-| Safety scores | Content filtering metrics | ≤30 days with user ID | User ID removed after ≤30 days |
+### Full Page Analysis
 
-**Planned additions:**
-- Surrounding paragraph ([Issue #177](https://github.com/martymcenroe/Aletheia/issues/177))
-- AI response ([Issue #178](https://github.com/martymcenroe/Aletheia/issues/178))
+When you click "Analyze Full Page", the extension extracts up to **10,000 characters** of article content from the current page. Before transmission, email addresses and phone numbers found in the text are **automatically redacted** to protect third-party privacy.
 
-**Anonymization Process:** After no more than 30 days, your user identifier is permanently removed from all stored entries. The anonymized data (text, URL) may be retained for aggregate analytics but can no longer be linked to you.
+### Account Data (LinkedIn OAuth)
 
-#### Browser Extension Storage (Chrome/Firefox)
+If you sign in with LinkedIn, we collect and store:
 
-| Data | Purpose | Synced? | Control |
-|------|---------|---------|---------|
-| User preferences | Settings persistence | Chrome: May sync if signed in | Clear via extension settings |
-| Allowlist sites | Site permissions | Chrome: May sync if signed in | Manage in extension popup |
+| Data | Purpose | Retention |
+|------|---------|-----------|
+| LinkedIn user ID | Account identifier | Until account deletion |
+| Display name | UI display | Until account deletion |
+| Email address | Account communication | Until account deletion |
+| Profile picture URL | UI display | Until account deletion |
 
-**Note:** Chrome may sync extension storage if you're signed into Chrome with sync enabled. Firefox does not sync extension data by default. Check your browser sync settings for details.
+### Payment Data
+
+If you subscribe to a paid plan, we store a **Stripe customer ID** and **subscription ID** to manage billing. Payment card details are handled entirely by Stripe and never touch our servers.
+
+### Browser Extension Storage
+
+The extension stores the following **locally on your device**:
+
+| Data | Purpose | Lifetime |
+|------|---------|----------|
+| Refresh token | Persistent login | Until logout or browser data cleared |
+| User ID + display name | Show logged-in state | Until logout |
+| JWT + access token | Session authentication | Cleared on browser close |
+| Domain allowlist | Site preferences | Until you change it |
 
 ---
 
 ## What We Don't Collect
 
-- Browsing history beyond analyzed pages
+- Browsing history across sites
 - Keystrokes or form inputs
 - Passwords or credentials
 - Location data
 - Device fingerprints
-- Third-party tracking pixels
+- Any data without your explicit action (clicking the extension or right-click menu)
 
 ---
 
@@ -57,27 +73,51 @@ Aletheia stores data in two locations with different purposes and retention poli
 
 ### How Text is Analyzed
 
-1. You select text and click "Explain with AI"
-2. Selected text + surrounding paragraph + page URL sent to AWS
-3. Selected text, URL, and safety scores stored with your session ID
-4. AI generates etymology analysis
-5. Response displayed to you (not currently stored - see [Issue #178](https://github.com/martymcenroe/Aletheia/issues/178))
-6. **Within 30 days:** User ID removed, data anonymized
+1. You select text and click "Explain with AI" (or "Analyze Full Page")
+2. Text + context + page URL + page title sent to AWS Bedrock
+3. AI generates analysis using one of three models (see below)
+4. Response displayed to you and stored with your analysis request
+5. **After 30 days:** Analysis data automatically deleted
+
+### AI Models
+
+All models are accessed through **AWS Bedrock**, which guarantees your data is not used for model training:
+
+| Model | Provider | Use |
+|-------|----------|-----|
+| Amazon Nova Micro | Amazon | Standard analysis |
+| Claude Haiku 4.5 | Anthropic | Standard analysis |
+| Claude Opus 4.6 | Anthropic | Deep poetic/literary analysis |
 
 ### Third-Party Services
 
 | Service | Data Received | Their Commitment |
 |---------|---------------|------------------|
-| AWS Bedrock | Selected text, context | Text not used for model training |
-| AWS Lambda | All request data | Processed per our retention policy |
-| AWS DynamoDB | Stored analytics data | Encrypted at rest |
-| AWS X-Ray | Performance metadata only | No user content traced |
+| **AWS Bedrock** | Selected text, context | Not used for model training |
+| **Anthropic (via Bedrock)** | Selected text, context | Not used for model training |
+| **AWS DynamoDB** | All stored data | Encrypted at rest |
+| **LinkedIn** | OAuth credentials; returns user PII | Standard OAuth 2.0 |
+| **Stripe** | Email (checkout pre-fill), subscription data | PCI-compliant; we never see card numbers |
+| **CloudFlare** | All request/response traffic (proxy) | Does not store request/response content |
+
+---
+
+## Data Retention
+
+| Data Type | Retention | Mechanism |
+|-----------|-----------|-----------|
+| Analysis data (text, AI responses) | **30 days** | DynamoDB TTL auto-delete |
+| Account data (profile, billing) | **Until account deletion** | Deleted via DELETE /my-data |
+| Rate limit counters | Hours to days | DynamoDB TTL auto-delete |
+| Coupon redemption records | Until account deletion | Cleaned up via DELETE /my-data |
+
+We never sell your data or use it to train AI models.
 
 ---
 
 ## Limited Use Disclosure
 
-The use of information received from Google APIs will adhere to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data/), including the Limited Use requirements.
+The use of information received from Google APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data/), including the Limited Use requirements.
 
 We collect only **non-PII performance metadata** (latency, token counts) via AWS X-Ray for the sole purpose of improving extension stability. This telemetry:
 
@@ -90,46 +130,25 @@ We collect only **non-PII performance metadata** (latency, token counts) via AWS
 
 ## GDPR Compliance
 
-We are committed to GDPR compliance for EU users.
-
 ### Your Rights
 
 | Right | How to Exercise |
 |-------|-----------------|
+| **Erasure** | Call `DELETE /my-data` with your auth token, or request via GitHub issue |
 | **Access** | Request your data via GitHub issue |
-| **Erasure** | Request deletion via GitHub issue |
-| **Portability** | Request export via GitHub issue |
 | **Objection** | Uninstall extension; request deletion |
 
-### Data Erasure Process
+### Data Erasure (DELETE /my-data)
 
-> **Status:** Data erasure process is being formalized. See [Issue #147](https://github.com/martymcenroe/Aletheia/issues/147) for progress.
+The `DELETE /my-data` endpoint performs **complete erasure** across all systems:
 
-To request data erasure before automatic anonymization:
-1. Open an issue on GitHub with subject "GDPR Data Erasure Request"
-2. Include your session ID (found in extension settings)
-3. We will delete your data within 30 days
+1. Deletes all analysis records from `AletheiaAgentState`
+2. Cancels active Stripe subscription (if any)
+3. Deletes user profile from `aletheia-users` (name, email, picture, billing IDs)
+4. Removes user ID from coupon redemption records
+5. Deletes rate limit counters
 
----
-
-## Retention Summary
-
-| Phase | Duration | Data State |
-|-------|----------|------------|
-| Active | 0-30 days | Full data with user ID |
-| Anonymized | 30+ days | Text/URL retained, user ID removed |
-| Deleted | On request | Complete erasure |
-
----
-
-## Browser Storage vs. Backend Storage
-
-| Aspect | Browser (Extension) | Backend (AWS) |
-|--------|---------------------|---------------|
-| **What** | Preferences, allowlist | Selected text, URLs, safety scores |
-| **Where** | Local + Chrome Sync (if enabled) | AWS DynamoDB (us-east-1) |
-| **Control** | Clear browser data | Request deletion via issue |
-| **Retention** | Until you clear it | ≤30 days identified, then anonymized |
+After erasure, you must re-authenticate to use the extension.
 
 ---
 
@@ -152,23 +171,9 @@ We will notify users of significant privacy policy changes through:
 
 For privacy questions or data requests:
 - Open an issue on [GitHub](https://github.com/martymcenroe/Aletheia/issues)
-- Label it "privacy" for faster routing
+- Email: [support@aletheia.study](mailto:support@aletheia.study)
+- Label issues "privacy" for faster routing
 
 ---
 
-## References
-
-- [GDPR Data Erasure Process (Issue #147)](https://github.com/martymcenroe/Aletheia/issues/147)
-- [AWS Bedrock Data Handling (Issue #148)](https://github.com/martymcenroe/Aletheia/issues/148)
-- [Store surrounding paragraph (Issue #177)](https://github.com/martymcenroe/Aletheia/issues/177)
-- [Store AI response (Issue #178)](https://github.com/martymcenroe/Aletheia/issues/178)
-
----
-
-## Last Updated
-
-**2026-01-06 11:12 CT** — Corrected data storage claims to match code reality. Surrounding paragraph and AI response are NOT currently stored (planned: #177, #178). Added safety scores to stored data list.
-
-**2026-01-06 10:31 CT** — Added Limited Use Disclosure for AWS X-Ray telemetry per Chrome Web Store 2026 requirements.
-
-**2026-01-04 19:10 CT** — Privacy policy established with 30-day retention, anonymization, and GDPR process.
+*Last updated: 2026-03-13 — Complete rewrite to reflect post-auth, multi-model, multi-provider architecture. See [audit 10817](https://github.com/martymcenroe/Aletheia/blob/main/docs/audits/10817-audit-privacy-policy-compliance.md) for the adversarial findings that prompted this update.*
