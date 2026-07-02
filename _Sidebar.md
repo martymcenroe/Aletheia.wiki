@@ -16,6 +16,7 @@
 - [Terms of Use](Terms-of-Use)
 - [Privacy](Privacy)
 - [Security](Security)
+- [OWASP LLM Top 10](OWASP-LLM-Top-10)
 - [Contributing](Contributing)
 
 ---

@@ -4,6 +4,8 @@ Aletheia's privacy policy and data handling practices.
 
 **Canonical privacy policy:** [aletheia.study/privacy.html](https://aletheia.study/privacy.html)
 
+> **Related:** For how Aletheia's data controls map to the OWASP LLM Top 10 (LLM02, LLM10), see **[OWASP LLM Top 10](OWASP-LLM-Top-10)**.
+
 ---
 
 ## Our Commitment

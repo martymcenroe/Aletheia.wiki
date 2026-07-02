@@ -2,6 +2,8 @@
 
 Aletheia treats security as architecture, not afterthought. Every layer — from the browser to the database — was designed with defense in depth, and every security decision is documented in an [Architecture Decision Record](https://github.com/martymcenroe/Aletheia/tree/main/docs/adrs).
 
+> **Related:** For how these controls map to the OWASP Top 10 for LLM Applications, see **[OWASP LLM Top 10](OWASP-LLM-Top-10)**.
+
 ---
 
 ## Defense in Depth: 7 Security Layers
