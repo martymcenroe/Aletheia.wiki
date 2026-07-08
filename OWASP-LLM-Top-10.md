@@ -4,7 +4,7 @@ How Aletheia maps to the [OWASP Top 10 for LLM Applications (2025)](https://gena
 
 Aletheia is an **LLM *application*** — a single-shot, request/response text-analysis service (select text → one Bedrock model call → explanation). It is **not** an autonomous agent: no tool use, no function calling, no multi-step planning, no cross-request memory fed back into the model. That distinction shapes the whole table below, and it is why the [OWASP Agentic Top 10 is Not Applicable](#owasp-agentic-top-10--not-applicable).
 
-**How to read this page.** Every control listed is a mechanism that exists in the code today, cited to the file (and issue) that implements it. Where a control is partial, absent, or unverifiable from source, the **Residual risk / gap** column says so plainly and the [Claims to verify](#claims-to-verify) section lists what a reviewer should confirm against the running system. Nothing here is aspirational; roadmap items are labelled **Roadmap**.
+**How to read this page.** Every control listed is a mechanism that exists in the code today, cited to the file (and issue) that implements it. Where a control is partial, absent, or unverifiable from source, the **Residual risk / gap** column says so plainly and the [Verification status](#verification-status) section records the result of checking each against the running system. Nothing here is aspirational; roadmap items are labelled **Roadmap**.
 
 Deeper detail lives in [Security](Security) and [Privacy](Privacy).
 
@@ -23,13 +23,13 @@ Deeper detail lives in [Security](Security) and [Privacy](Privacy).
 | **LLM07 — System Prompt Leakage** | The system prompt (`src/etymologist.py:89`) contains only the "Digital Etymologist" persona, a classification taxonomy, and the JSON output contract — **no secrets, credentials, keys, or privileged instructions**. All secrets live in AWS Secrets Manager / SSM / Lambda environment (JWT signing key, LinkedIn OAuth secret, CloudFlare origin secret), never in the prompt. | A user could coax the model into revealing the rubric; the exposure is the *analysis criteria*, not sensitive data. No credential or privilege boundary depends on the prompt staying secret. |
 | **LLM08 — Vector & Embedding Weaknesses** | **Not applicable.** Aletheia uses no embeddings, no vector database, and no retrieval-augmented generation — analysis is a single in-context model call. There is no embedding or retrieval attack surface. | N/A — the subsystem this risk concerns does not exist in Aletheia. |
 | **LLM09 — Misinformation** | Output is schema-validated (`src/etymologist.py:519`); the denylist → semantic guardrail gates unsafe content; an Opus 4.6 verifier re-checks Haiku `"Prompt Injection Attempt"` classifications to cut one class of false positive (`src/etymologist.py`, #623). The persona is constrained to a factual, non-moralizing "museum-placard" register. | **Not currently addressed at point of use** — the overlay carries no "AI-generated, may be inaccurate" disclaimer (verified: no accuracy/disclaimer copy in the extension UI). Etymology and context can be confabulated; #618 (open) tracks a known misclassification bug (foreign loanwords). There is no source citation or grounding (no RAG). **Roadmap:** add a point-of-use accuracy disclaimer. |
-| **LLM10 — Unbounded Consumption** | (1) Input capped at 20,000 chars, silently truncated (`src/lambda_function.py:168`); (2) per-IP rate limiting at the CloudFlare edge (documented as 3 requests / 10 s / IP; configured in the CloudFlare dashboard); (3) a per-user tiered **daily token cap** (default 20) plus multi-window rate limiting, enforced atomically and **fail-closed** (`src/auth/token_cap_service.py`, #341 / #364) when authentication is enabled; (4) a monthly CloudWatch cost budget with an automated cap and the `AletheiaKillSwitch` Lambda as backstops (#535). See [Security](Security). | The per-IP edge limit is evadable by IP rotation for unauthenticated traffic; per-user token caps apply only to authenticated users. The surrounding context sent per request (~2,000 chars in selection mode, ≤10,000 in full-page) adds token cost. Two enforcement points depend on deployed configuration, not code — see [Claims to verify](#claims-to-verify). |
+| **LLM10 — Unbounded Consumption** | (1) Input capped at 20,000 chars, silently truncated (`src/lambda_function.py:168`); (2) per-IP rate limiting at the CloudFlare edge (documented as 3 requests / 10 s / IP; configured in the CloudFlare dashboard); (3) a per-user tiered **daily token cap** (default 20) plus multi-window rate limiting, enforced atomically and **fail-closed** (`src/auth/token_cap_service.py`, #341 / #364) when authentication is enabled; (4) a monthly CloudWatch cost budget with an automated cap and the `AletheiaKillSwitch` Lambda as backstops (#535). See [Security](Security). | The per-IP edge limit is evadable by IP rotation for unauthenticated traffic; per-user token caps apply only to authenticated users. The surrounding context sent per request (~2,000 chars in selection mode, ≤10,000 in full-page) adds token cost. Two enforcement points depend on deployed configuration, not code — both verified live (see [Verification status](#verification-status)). |
 
 ---
 
 ## OWASP Agentic Top 10 — Not Applicable
 
-The OWASP Agentic Security Initiative's agentic threat classes (**ASI01–ASI10**) — tool misuse, excessive agency through tool chains, memory poisoning, privilege compromise, goal/intent manipulation, resource overload from agentic loops, cascading multi-agent failures, and insufficient traceability of autonomous decisions — all presuppose an **autonomous, tool-using agent** that plans, calls tools, and acts across multiple steps.
+The **[OWASP Top 10 for Agentic Applications (2026)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)** (published December 2025) enumerates ten agentic threat classes **ASI01–ASI10** — e.g. ASI01 Agent Goal Hijack, ASI02 Tool Misuse & Exploitation, Identity & Privilege Abuse, memory poisoning, and ASI10 Rogue Agents — every one of which presupposes an **autonomous, tool-using agent** that plans, calls tools, and acts across multiple steps.
 
 Aletheia is none of those things. It is a single-shot LLM application:
 
@@ -42,17 +42,17 @@ Because there is no agentic surface, mapping ASI01–ASI10 to Aletheia would be 
 
 ---
 
-## Claims to verify
+## Verification status
 
-These are the statements above that depend on deployed configuration or on sources outside this repository. A reviewer should confirm each against the running system before defending it:
+Every configuration- or source-dependent claim above was **verified against the running system on 2026-07-08**:
 
-1. **Origin-secret enforcement.** [Security](Security) states the Lambda accepts requests only with the CloudFlare-injected shared-secret header. In code, that check is `if expected_secret:` (`src/lambda_function.py:729`) — it is **skipped when `CLOUDFLARE_ORIGIN_SECRET` is empty**, in which case the direct Lambda Function URL accepts any request carrying a valid `X-Aletheia-Client-Version` header. Confirm the variable is set (non-empty) on the `AletheiaAgent` Lambda; a prior session recorded it as empty.
-2. **Authentication state.** Confirm `AUTH_ENABLED=true` on `AletheiaAgent`. JWT enforcement and the per-user token caps (LLM01 / LLM10) apply only when it is true; the code default is `false`.
-3. **Edge rate limit.** The per-IP rate limit (LLM10) is configured in the CloudFlare dashboard, not in the repo. Confirm the live rule matches the documented 3 requests / 10 s / IP on `POST /`.
-4. **Cost backstop.** Confirm the current CloudWatch budget threshold, its automated deny/cap action, and that `AletheiaKillSwitch` is wired (prior notes: $25/month, deny at 95%).
-5. **Full-page PII scrubbing.** Confirm the scope and mechanism of the client-side email/phone redaction on the full-page path (`extensions/*/article-extractor.js`); selection-mode context is transmitted and stored without scrubbing.
-6. **Agentic labels.** This page describes the agentic threat *class* (ASI01–ASI10) rather than a per-item mapping, because Aletheia is out of scope for all of them. Confirm the exact current ASI numbering against the published OWASP Agentic Top 10 before citing item labels in conversation.
+1. **Origin-secret enforcement — ✅ verified.** `CLOUDFLARE_ORIGIN_SECRET` is set (non-empty) on the `AletheiaAgent` Lambda, so the origin lockdown is enforced (`src/lambda_function.py:729`); the Lambda Function URL rejects requests lacking the CloudFlare-injected secret.
+2. **Authentication — ✅ verified.** `AUTH_ENABLED=true` on `AletheiaAgent`; JWT enforcement and per-user token caps are active.
+3. **Edge rate limit — ✅ verified.** A burst of `POST /` requests returned HTTP 401 for the first three, then HTTP 429 — the CloudFlare edge limit fires after 3 requests, matching the documented 3 req / 10 s / IP.
+4. **Cost backstop — ✅ verified.** Budget `Aletheia-Monthly-25USD` exists with an automated restrict action (`APPLY_IAM_POLICY`), and the `AletheiaKillSwitch` Lambda exists.
+5. **Full-page PII scrubbing — ✅ verified.** `extensions/{chrome,firefox}/article-extractor.js` redact emails and US phone numbers client-side before transmission (identical in both browsers). Scope is email + US-phone only; selection-mode context is transmitted without scrubbing.
+6. **Agentic labels — ✅ verified.** ASI01–ASI10 match the OWASP Top 10 for Agentic Applications (2026, published Dec 2025); Aletheia is out of scope for all ten (no agency).
 
 ---
 
-*Last updated: 2026-07-02 — mapped against OWASP LLM Top 10 (2025). Controls cited to code at the commit current on that date; see [Claims to verify](#claims-to-verify) for configuration-dependent items.*
+*Last updated: 2026-07-08 — mapped against OWASP LLM Top 10 (2025); all configuration-dependent claims verified against the running system (see [Verification status](#verification-status)).*
